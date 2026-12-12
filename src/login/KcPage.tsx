@@ -4,6 +4,9 @@ import type {KcContext} from "./KcContext";
 import {useI18n} from "./i18n";
 import DefaultPage from "keycloakify/login/DefaultPage";
 import Template from "./Template";
+import "@fontsource-variable/montserrat/wght.css";
+import "@fontsource-variable/montserrat/wght-italic.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./main.css";
 
 const Login = lazy(

@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/all.min.css');
-
 /*This file contains all the custom styles for the excite-theme*/
 
 /*Styles directed at storybook ids or classes are only used while developing using storybook.
@@ -65,7 +62,7 @@ They do not effect keycloak when used outside storybook development*/
     color: #fff;
     width: 100%;
     height: 100%;
-    font-family: 'Montserrat', sans-serif !important;
+    font-family: 'Montserrat Variable', 'Montserrat', sans-serif !important;
     font-size: 14px;
     margin: 0;
 }
@@ -697,7 +694,7 @@ They do not effect keycloak when used outside storybook development*/
     font-size: 16px;
     background: #ffffff;
     color: #151E33;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat Variable', 'Montserrat', sans-serif;
     font-weight: 600;
     padding: 10px 15px;
     cursor: pointer;
