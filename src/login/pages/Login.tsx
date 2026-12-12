@@ -1,5 +1,5 @@
 import type {JSX} from "keycloakify/tools/JSX";
-import {useState, useRef} from "react";
+import {useState, useRef, useEffect} from "react";
 import {kcSanitize} from "keycloakify/lib/kcSanitize";
 import {useIsPasswordRevealed} from "keycloakify/tools/useIsPasswordRevealed";
 import {clsx} from "keycloakify/tools/clsx";
@@ -7,6 +7,11 @@ import type {PageProps} from "keycloakify/login/pages/PageProps";
 import {getKcClsx, type KcClsx} from "keycloakify/login/lib/kcClsx";
 import type {KcContext} from "../KcContext";
 import type {I18n} from "../i18n";
+import {forgotPasswordUrl, siteFromLoginUrl} from "../forgotPasswordUrl";
+
+// The site the login was opened from, kept for the tab: Keycloak's own pages
+// after a failed attempt do not always carry it in the address.
+const FORGOT_SITE_KEY = "excite/forgot-password-site";
 
 // This file is for the login page specifically.
 // The login form is the main element in this file, this includes input fields, social providers etc.
@@ -33,6 +38,16 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
     const toggleShownBtn = useRef<HTMLDivElement | null>(null);
     const forgotPasswordKc = useRef<HTMLAnchorElement | null>(null);
     const capsWarningElement = useRef<HTMLSpanElement | null>(null);
+
+    useEffect(() => {
+        const site = siteFromLoginUrl(window.location.toString());
+        if (!site) return;
+        try {
+            window.sessionStorage.setItem(FORGOT_SITE_KEY, site);
+        } catch {
+            // Storage can be blocked; the button then reads the address alone.
+        }
+    }, []);
 
     function updateUsernameField() {
         if (usernameInput.current && kcUsernameInput.current) {
@@ -122,21 +137,16 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
     //     }
     // }
 
-    //If going to use old forgot password, use this function
-    function triggerOldForgotPassword() {
-        const url = window.location.toString();
-
-        if (url) {
-            if (url.includes("demo.excite.cx") || url.includes("excitedemo.cx")) {
-                window.location.href = "https://legacydemo.excite.cx/pmws.dll/gxl.forgotpassword?from_kc=true&client=demo";
-            } else if (url.includes("api.excite.cx") || url.includes("excite.cx") && !url.includes("beholder")) {
-                window.location.href = "https://excite.cx/pmws.dll/gxl.forgotpassword?from_kc=true&client=prod";
-            } else {
-                window.location.href = "http://localhost/gitekx/pmws.dll/gxl.forgotpassword?from_kc=true&client=local";
-            }
-        } else {
-            window.location.href = "http://localhost/gitekx/pmws.dll/gxl.forgotpassword?from_kc=true&client=local";
+    // Opens Excite 3.0 Web's own page for a forgotten password, on the site the
+    // person came from (ER2-5210). The address is worked out in forgotPasswordUrl.ts.
+    function triggerForgotPassword() {
+        let remembered: string | null = null;
+        try {
+            remembered = window.sessionStorage.getItem(FORGOT_SITE_KEY);
+        } catch {
+            // Storage can be blocked; the address alone decides then.
         }
+        window.location.href = forgotPasswordUrl(window.location.toString(), remembered);
     }
 
     function isNumeric(n: string): boolean {
@@ -237,7 +247,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                 </div>
                 <div id={"trigger-submit-btn"} onClick={triggerLoginSubmit}>{msgStr("login")}</div>
                 {/*{realm.resetPasswordAllowed && (*/}
-                    <span className={"trigger-forgot-password-btn"} onClick={triggerOldForgotPassword}>
+                    <span className={"trigger-forgot-password-btn"} onClick={triggerForgotPassword}>
                         {msgStr("doForgotPassword")}
                     </span>
                 {/*)}*/}
