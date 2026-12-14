@@ -15,6 +15,7 @@ import playStoreImg from "./assets/google-play-badge.png";
 import intlTelInput from "intl-tel-input";
 import "intl-tel-input/build/css/intlTelInput.css";
 import iziToast from "izitoast";
+import {LOGIN_COUNTRIES, readLoginCountry, rememberLoginCountry} from "./loginCountry";
 import "izitoast/dist/css/iziToast.min.css";
 
 // This file is for elements that show up on all pages.
@@ -60,8 +61,10 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                 // Initializing the country picker
                 const iti = intlTelInput(input, {
                     separateDialCode: false,
+                    // The country the person picked last time, else the device's own.
+                    initialCountry: readLoginCountry(),
                     preferredCountries: ["no"],
-                    onlyCountries: ["no", "se", "dk", "fi", "is", "gb", "ie", "ee", "lv", "lt", "nl"],
+                    onlyCountries: Object.keys(LOGIN_COUNTRIES),
                     localizedCountries: {},
                 });
 
@@ -74,7 +77,10 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     }
                 }
 
-                input.addEventListener("countrychange", updateCountry);
+                input.addEventListener("countrychange", () => {
+                    updateCountry();
+                    rememberLoginCountry(iti.getSelectedCountryData().iso2);
+                });
                 input.addEventListener("change", updateCountry);
 
                 updateCountry();

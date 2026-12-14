@@ -8,6 +8,7 @@ import {getKcClsx, type KcClsx} from "keycloakify/login/lib/kcClsx";
 import type {KcContext} from "../KcContext";
 import type {I18n} from "../i18n";
 import {forgotPasswordUrl, siteFromLoginUrl} from "../forgotPasswordUrl";
+import {readLoginCountry, shownLoginUsername} from "../loginCountry";
 
 // The site the login was opened from, kept for the tab: Keycloak's own pages
 // after a failed attempt do not always carry it in the address.
@@ -29,6 +30,10 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
     const {msg, msgStr} = i18n;
 
     const [isLoginButtonDisabled, setIsLoginButtonDisabled] = useState(false);
+
+    // After a failed attempt the field keeps what was typed, without the
+    // country prefix the number was sent with.
+    const [attemptedUsername] = useState(() => shownLoginUsername(login.username, readLoginCountry()));
 
     const loginForm = useRef<HTMLFormElement | null>(null);
     const kcPasswordInput = useRef<HTMLInputElement | null>(null);
@@ -236,7 +241,8 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
 
                 {!usernameHidden && <div id={"username-wrapper"}>
                     <input id={"shown-username-input"} ref={usernameInput} type={"username"}
-                           placeholder={msgStr("usernameOrEmail")} onInput={updateUsernameField} onKeyDown={keydownHandler}/>
+                           placeholder={msgStr("usernameOrEmail")} defaultValue={attemptedUsername}
+                           onInput={updateUsernameField} onKeyDown={keydownHandler}/>
                 </div>}
                 <div id={"password-wrapper"}>
                     <input id={"shown-password-input"} ref={passwordInput} type={"password"}
