@@ -239,6 +239,18 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
             {/*    Form shown to user on login*/}
             <div className="user-shown-form-login">
 
+                {/* Reauthentication (e.g. prompt=login with an existing session):
+                    Keycloak owns the identity and omits the username field, and the
+                    template header that would show it is hidden by this theme. Show
+                    who is signing in here, with the restart link to switch user. */}
+                {usernameHidden && auth?.attemptedUsername && (
+                    <div id={"attempted-username-wrapper"}>
+                        <span id={"attempted-username"}>{auth.attemptedUsername}</span>
+                        <a id={"attempted-username-restart"} href={url.loginRestartFlowUrl}>
+                            {msgStr("restartLoginTooltip")}
+                        </a>
+                    </div>
+                )}
                 {!usernameHidden && <div id={"username-wrapper"}>
                     <input id={"shown-username-input"} ref={usernameInput} type={"username"}
                            placeholder={msgStr("usernameOrEmail")} defaultValue={attemptedUsername}

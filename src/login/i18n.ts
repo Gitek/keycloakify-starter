@@ -43,7 +43,8 @@ const {useI18n, ofTypeI18n} = i18nBuilder
             backToApplication: "Tilbake til applikasjon",
             errorTitle: "Vi beklager...",
             loginChooseAuthenticator: "Velg påloggingsmetode",
-            capsWarning: "Caps Lock er på"
+            capsWarning: "Caps Lock er på",
+            restartLoginTooltip: "Bytt bruker"
         }
     }).build();
 

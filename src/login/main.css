@@ -210,6 +210,37 @@ They do not effect keycloak when used outside storybook development*/
     margin-bottom: 30px;
 }
 
+#attempted-username-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+    margin: 5px 0 50px;
+    padding: 0 20px;
+    border-radius: 30px;
+    background: #151E33;
+    color: #fff;
+    font-size: 16px;
+}
+
+#attempted-username {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#attempted-username-restart {
+    flex-shrink: 0;
+    color: #a5c5f4;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
 #shown-username-input,
 #reset-pass-username-input {
     all: unset;
